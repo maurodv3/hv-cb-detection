@@ -1,6 +1,6 @@
 import numpy as np
-
 from helpers import draw_empty_box, draw_filled_box, draw_x_mark
+
 from services.checkbox_detection.scoring import (
     frame_accepts,
     inner_fill_ratio,
@@ -29,7 +29,9 @@ def test_is_checked_empty_vs_filled(white_gray):
 def test_x_pattern_score_higher_for_x_than_empty(white_gray):
     empty = draw_empty_box(white_gray, 10, 10, size=24)
     marked = draw_x_mark(white_gray, 10, 10, size=24)
-    assert x_pattern_score(marked, 10, 10, 24, 24) > x_pattern_score(empty, 10, 10, 24, 24)
+    assert x_pattern_score(marked, 10, 10, 24, 24) > x_pattern_score(
+        empty, 10, 10, 24, 24
+    )
     assert x_pattern_score(marked, 10, 10, 24, 24) > 0.1
 
 

@@ -40,3 +40,13 @@ The container serves the same API on port 8000.
 ```bash
 ./scripts/run_tests.sh
 ```
+
+This installs deps, runs `ruff check` / `ruff format --check`, then `pytest`.
+
+To auto-fix lint and formatting:
+
+```bash
+source .venv/bin/activate
+ruff check --fix .
+ruff format .
+```

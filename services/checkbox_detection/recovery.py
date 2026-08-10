@@ -9,8 +9,8 @@ from config import (
     CHECKED_FILL_THRESHOLD,
 )
 from services.checkbox_detection.geometry import (
-    is_baseline_only_ghost,
     iou,
+    is_baseline_only_ghost,
     side_dark_ratios,
     touches_dark_banner,
 )
@@ -196,14 +196,13 @@ def complete_grid_gaps(
             return False
         if mode == "faint_empty" and checked:
             return False
-        if not frame_accepts(mean_sides, sides, mode=accept_mode):
-            # Column empty slots may only retain top+left printed edges.
-            if not (
-                mode == "strict"
-                and not checked
-                and frame_accepts(mean_sides, sides, mode="faint_empty")
-            ):
-                return False
+        # Column empty slots may only retain top+left printed edges.
+        if not frame_accepts(mean_sides, sides, mode=accept_mode) and not (
+            mode == "strict"
+            and not checked
+            and frame_accepts(mean_sides, sides, mode="faint_empty")
+        ):
+            return False
         # Text glyphs / solid banners can mimic a square frame. Real X marks
         # sit in a mid fill band; empty boxes stay nearly white inside.
         if checked:
@@ -233,7 +232,8 @@ def complete_grid_gaps(
             if bottom < 0.25 and not (top >= 0.7 and left >= 0.7):
                 return False
             if top < 0.25 and not (
-                (left >= 0.7 and right >= 0.7) or (bottom >= 0.7 and left >= 0.7 and right < 0.4)
+                (left >= 0.7 and right >= 0.7)
+                or (bottom >= 0.7 and left >= 0.7 and right < 0.4)
             ):
                 return False
         if touches_dark_banner(gray, xx, yy, box_h):
@@ -396,14 +396,14 @@ def recover_partial_frames(
     # suppressed by a nearby text match (Zoning "Legal"), without flooding
     # the pass with weaker letter/X ghosts.
     cell_best: dict[tuple[int, int], list[tuple[float, int, int]]] = {}
-    for score, x, y in zip(scores.tolist(), xs.tolist(), ys.tolist()):
+    for score, x, y in zip(scores.tolist(), xs.tolist(), ys.tolist(), strict=True):
         key = (x // median_width, y // median_height)
         entry = (float(score), int(x), int(y))
         bucket = cell_best.setdefault(key, [])
         bucket.append(entry)
         bucket.sort(reverse=True)
         del bucket[2:]
-    for key, bucket in cell_best.items():
+    for _key, bucket in cell_best.items():
         if len(bucket) > 1 and bucket[0][0] - bucket[1][0] > 0.05:
             del bucket[1:]
     candidates = sorted(

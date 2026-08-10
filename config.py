@@ -17,6 +17,7 @@ def is_debug_allowed() -> bool:
     """Debug image dumps are local-only (ALLOW_DEBUG=true). Off in Docker/deployed."""
     return _env_flag("ALLOW_DEBUG", default=False)
 
+
 DESKEW_MIN_ANGLE_DEG = 0.5
 PERSPECTIVE_MIN_AREA_RATIO = 0.3
 # Skip warp when the detected page quad is already nearly axis-aligned.

@@ -74,7 +74,9 @@ def detect_checkboxes(processed: np.ndarray, scale_to_original: float) -> list[B
 
             if not (min_side <= box_w <= max_side and min_side <= box_h <= max_side):
                 continue
-            if not (CHECKBOX_ASPECT_RATIO_MIN <= box_w / box_h <= CHECKBOX_ASPECT_RATIO_MAX):
+            if not (
+                CHECKBOX_ASPECT_RATIO_MIN <= box_w / box_h <= CHECKBOX_ASPECT_RATIO_MAX
+            ):
                 continue
 
             area = cv2.contourArea(contour)
@@ -91,7 +93,9 @@ def detect_checkboxes(processed: np.ndarray, scale_to_original: float) -> list[B
                 continue
 
             inset = max(2, int(min(box_w, box_h) * CHECKBOX_INNER_INSET_RATIO))
-            interior = processed[y + inset : y + box_h - inset, x + inset : x + box_w - inset]
+            interior = processed[
+                y + inset : y + box_h - inset, x + inset : x + box_w - inset
+            ]
             if interior.size == 0:
                 continue
             interior_dark = float(np.mean(interior < 140))
@@ -102,13 +106,16 @@ def detect_checkboxes(processed: np.ndarray, scale_to_original: float) -> list[B
             strong_sides = sum(side >= 0.4 for side in sides)
             # Ink-filled letter fragments lack a frame. X-broken boxes often keep
             # a strong bottom edge plus one vertical side.
-            if interior_dark > 0.15 and strong_sides < 3:
-                if not (
+            if (
+                interior_dark > 0.15
+                and strong_sides < 3
+                and not (
                     strong_sides >= 2
                     and sides[1] >= 0.7
                     and 0.20 <= interior_dark <= 0.45
-                ):
-                    continue
+                )
+            ):
+                continue
             # Baseline-only ghosts from horizontal rules (no printed verticals).
             if interior_dark <= 0.15 and is_baseline_only_ghost(sides):
                 continue

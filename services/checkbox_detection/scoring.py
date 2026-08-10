@@ -16,7 +16,9 @@ def boost_midtones(gray: np.ndarray) -> np.ndarray:
     return cv2.LUT(gray, lut)
 
 
-def inner_fill_ratio(processed: np.ndarray, x1: int, y1: int, x2: int, y2: int) -> float:
+def inner_fill_ratio(
+    processed: np.ndarray, x1: int, y1: int, x2: int, y2: int
+) -> float:
     """Dark-pixel fraction inside the box after insetting past the frame."""
     width = x2 - x1
     height = y2 - y1
@@ -42,7 +44,9 @@ def is_checked(processed: np.ndarray, x1: int, y1: int, x2: int, y2: int) -> boo
 def x_pattern_score(gray: np.ndarray, x: int, y: int, width: int, height: int) -> float:
     """Score how X-like the interior is (diagonals/center dark, edge midpoints light)."""
     inset = 2
-    roi = (gray[y + inset : y + height - inset, x + inset : x + width - inset] < 160).astype(float)
+    roi = (
+        gray[y + inset : y + height - inset, x + inset : x + width - inset] < 160
+    ).astype(float)
     if roi.size == 0:
         return 0.0
     rows, cols = roi.shape
@@ -97,7 +101,12 @@ def best_frame(
     for dy in range(-radius, radius + 1):
         for dx in range(-radius, radius + 1):
             xx, yy = x + dx, y + dy
-            if xx < 0 or yy < 0 or xx + width >= gray.shape[1] or yy + height >= gray.shape[0]:
+            if (
+                xx < 0
+                or yy < 0
+                or xx + width >= gray.shape[1]
+                or yy + height >= gray.shape[0]
+            ):
                 continue
             sides = side_dark_ratios(gray, xx, yy, width, height)
             mean_sides = float(np.mean(sides))

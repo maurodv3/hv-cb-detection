@@ -1,0 +1,13 @@
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = [
+    "E501", # line length; formatter handles most wrapping
+    "B008", # FastAPI File(...)/Depends(...) defaults
+]
+
+[tool.ruff.format]
+quote-style = "double"

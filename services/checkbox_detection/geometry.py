@@ -16,7 +16,9 @@ def dark_fraction(values: np.ndarray, threshold: int) -> float:
     return np.count_nonzero(values < threshold) / values.size
 
 
-def border_dark_ratio(gray: np.ndarray, x: int, y: int, width: int, height: int) -> float:
+def border_dark_ratio(
+    gray: np.ndarray, x: int, y: int, width: int, height: int
+) -> float:
     """Dark-pixel fraction along the box perimeter (all four edges)."""
     peri_vals = np.concatenate(
         [
@@ -50,17 +52,27 @@ def cluster_by_dominant_size(
     if not candidates:
         return [], None, None
 
-    strong = [c for c in candidates if c[6] >= CHECKBOX_STRONG_BORDER_THRESHOLD] or candidates
+    strong = [
+        c for c in candidates if c[6] >= CHECKBOX_STRONG_BORDER_THRESHOLD
+    ] or candidates
     widths = [c[4] for c in strong]
     hist, bins = np.histogram(widths, bins=np.arange(min_side, max_side + 2))
     peak = int(bins[int(np.argmax(hist))])
     near_peak = [c for c in strong if abs(c[4] - peak) <= 2]
-    median_width = float(np.median([c[4] for c in near_peak])) if near_peak else float(peak)
-    median_height = float(np.median([c[5] for c in near_peak])) if near_peak else median_width
+    median_width = (
+        float(np.median([c[4] for c in near_peak])) if near_peak else float(peak)
+    )
+    median_height = (
+        float(np.median([c[5] for c in near_peak])) if near_peak else median_width
+    )
 
     width_tol = max(2.0, CHECKBOX_SIZE_CLUSTER_WIDTH_TOL * median_width)
-    max_height = median_height + max(1.0, CHECKBOX_SIZE_CLUSTER_HEIGHT_TOL_UP * median_height)
-    min_height = median_height - max(2.0, CHECKBOX_SIZE_CLUSTER_HEIGHT_TOL_DOWN * median_height)
+    max_height = median_height + max(
+        1.0, CHECKBOX_SIZE_CLUSTER_HEIGHT_TOL_UP * median_height
+    )
+    min_height = median_height - max(
+        2.0, CHECKBOX_SIZE_CLUSTER_HEIGHT_TOL_DOWN * median_height
+    )
 
     clustered = [
         (x1, y1, x2, y2)
@@ -116,7 +128,9 @@ def non_max_suppression(
     if not boxes:
         return []
 
-    boxes = sorted(boxes, key=lambda box: (box[2] - box[0]) * (box[3] - box[1]), reverse=True)
+    boxes = sorted(
+        boxes, key=lambda box: (box[2] - box[0]) * (box[3] - box[1]), reverse=True
+    )
     kept: list[tuple[int, int, int, int]] = []
 
     for box in boxes:

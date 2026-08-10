@@ -11,4 +11,6 @@ fi
 source .venv/bin/activate
 pip install -r requirements.txt -r requirements-dev.txt
 
+ruff check .
+ruff format --check .
 pytest

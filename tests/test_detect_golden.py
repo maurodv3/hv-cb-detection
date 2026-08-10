@@ -31,9 +31,9 @@ from pathlib import Path
 import cv2
 import numpy as np
 import pytest
-
 from conftest import GOLDEN_DIR, TEST_IMAGES_DIR
 from helpers import draw_empty_box
+
 from services.checkbox_detection import detect_checkboxes
 from services.checkbox_detection.geometry import iou
 from services.preprocessing import preprocess
@@ -101,6 +101,6 @@ def test_detect_checkboxes_scales_coordinates(white_gray):
     boxes_2 = detect_checkboxes(gray, scale_to_original=2.0)
     assert len(boxes_1) == len(boxes_2)
     assert len(boxes_1) >= 1
-    for a, b in zip(boxes_1, boxes_2):
+    for a, b in zip(boxes_1, boxes_2, strict=True):
         assert b.bbox == tuple(int(round(v * 2.0)) for v in a.bbox)
         assert b.is_checked == a.is_checked
