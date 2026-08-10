@@ -1,0 +1,704 @@
+[
+  {
+    "bbox": [
+      840,
+      1385,
+      855,
+      1400
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      803,
+      1134,
+      818,
+      1149
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      990,
+      433,
+      1005,
+      448
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      568,
+      955,
+      582,
+      970
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      326,
+      938,
+      341,
+      952
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      928,
+      902,
+      943,
+      916
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      511,
+      902,
+      526,
+      916
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      274,
+      902,
+      289,
+      916
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      811,
+      848,
+      825,
+      863
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      781,
+      201,
+      796,
+      215
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      709,
+      201,
+      724,
+      215
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      856,
+      1134,
+      870,
+      1149
+    ],
+    "is_checked": true
+  },
+  {
+    "bbox": [
+      789,
+      1385,
+      803,
+      1400
+    ],
+    "is_checked": true
+  },
+  {
+    "bbox": [
+      375,
+      938,
+      390,
+      952
+    ],
+    "is_checked": true
+  },
+  {
+    "bbox": [
+      611,
+      616,
+      625,
+      631
+    ],
+    "is_checked": true
+  },
+  {
+    "bbox": [
+      516,
+      957,
+      530,
+      972
+    ],
+    "is_checked": true
+  },
+  {
+    "bbox": [
+      929,
+      920,
+      943,
+      934
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      228,
+      920,
+      242,
+      934
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      228,
+      902,
+      242,
+      916
+    ],
+    "is_checked": true
+  },
+  {
+    "bbox": [
+      520,
+      616,
+      534,
+      630
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      356,
+      616,
+      370,
+      630
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      520,
+      598,
+      534,
+      612
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      356,
+      598,
+      370,
+      612
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      167,
+      506,
+      181,
+      520
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      938,
+      434,
+      952,
+      448
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      778,
+      416,
+      792,
+      430
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      252,
+      237,
+      266,
+      251
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      465,
+      219,
+      479,
+      233
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      792,
+      183,
+      806,
+      197
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      707,
+      183,
+      721,
+      197
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      334,
+      183,
+      348,
+      197
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      584,
+      1278,
+      598,
+      1292
+    ],
+    "is_checked": true
+  },
+  {
+    "bbox": [
+      517,
+      1242,
+      531,
+      1256
+    ],
+    "is_checked": true
+  },
+  {
+    "bbox": [
+      759,
+      848,
+      773,
+      862
+    ],
+    "is_checked": true
+  },
+  {
+    "bbox": [
+      608,
+      831,
+      622,
+      845
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      532,
+      831,
+      546,
+      845
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      307,
+      831,
+      321,
+      845
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      520,
+      633,
+      534,
+      647
+    ],
+    "is_checked": true
+  },
+  {
+    "bbox": [
+      279,
+      633,
+      293,
+      647
+    ],
+    "is_checked": true
+  },
+  {
+    "bbox": [
+      212,
+      505,
+      226,
+      519
+    ],
+    "is_checked": true
+  },
+  {
+    "bbox": [
+      532,
+      237,
+      546,
+      251
+    ],
+    "is_checked": true
+  },
+  {
+    "bbox": [
+      289,
+      219,
+      303,
+      233
+    ],
+    "is_checked": true
+  },
+  {
+    "bbox": [
+      209,
+      183,
+      223,
+      197
+    ],
+    "is_checked": true
+  },
+  {
+    "bbox": [
+      558,
+      904,
+      572,
+      918
+    ],
+    "is_checked": true
+  },
+  {
+    "bbox": [
+      689,
+      633,
+      703,
+      647
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      204,
+      636,
+      218,
+      650
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      511,
+      920,
+      525,
+      934
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      983,
+      920,
+      997,
+      934
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      610,
+      183,
+      624,
+      197
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      634,
+      1278,
+      648,
+      1292
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      341,
+      1083,
+      355,
+      1097
+    ],
+    "is_checked": true
+  },
+  {
+    "bbox": [
+      274,
+      920,
+      288,
+      934
+    ],
+    "is_checked": true
+  },
+  {
+    "bbox": [
+      252,
+      831,
+      266,
+      845
+    ],
+    "is_checked": true
+  },
+  {
+    "bbox": [
+      461,
+      1028,
+      475,
+      1042
+    ],
+    "is_checked": true
+  },
+  {
+    "bbox": [
+      279,
+      598,
+      293,
+      612
+    ],
+    "is_checked": true
+  },
+  {
+    "bbox": [
+      279,
+      616,
+      293,
+      630
+    ],
+    "is_checked": true
+  },
+  {
+    "bbox": [
+      558,
+      920,
+      572,
+      934
+    ],
+    "is_checked": true
+  },
+  {
+    "bbox": [
+      393,
+      1081,
+      407,
+      1095
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      982,
+      902,
+      996,
+      916
+    ],
+    "is_checked": true
+  },
+  {
+    "bbox": [
+      689,
+      598,
+      702,
+      613
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      205,
+      598,
+      218,
+      613
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      567,
+      1243,
+      581,
+      1256
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      513,
+      1028,
+      527,
+      1041
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      699,
+      992,
+      713,
+      1005
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      611,
+      634,
+      625,
+      647
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      356,
+      634,
+      370,
+      647
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      689,
+      616,
+      702,
+      630
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      205,
+      616,
+      218,
+      630
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      734,
+      416,
+      747,
+      430
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      212,
+      364,
+      226,
+      377
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      167,
+      364,
+      181,
+      377
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      391,
+      237,
+      404,
+      251
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      379,
+      219,
+      392,
+      233
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      558,
+      183,
+      571,
+      197
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      270,
+      183,
+      283,
+      197
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      647,
+      993,
+      661,
+      1006
+    ],
+    "is_checked": true
+  },
+  {
+    "bbox": [
+      879,
+      273,
+      892,
+      286
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      928,
+      273,
+      941,
+      286
+    ],
+    "is_checked": true
+  }
+]

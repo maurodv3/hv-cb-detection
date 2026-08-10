@@ -1,0 +1,434 @@
+[
+  {
+    "bbox": [
+      861,
+      483,
+      883,
+      502
+    ],
+    "is_checked": true
+  },
+  {
+    "bbox": [
+      678,
+      483,
+      700,
+      502
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      678,
+      348,
+      700,
+      367
+    ],
+    "is_checked": true
+  },
+  {
+    "bbox": [
+      862,
+      1100,
+      883,
+      1119
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      775,
+      1100,
+      796,
+      1119
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      775,
+      483,
+      796,
+      502
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      862,
+      425,
+      883,
+      444
+    ],
+    "is_checked": true
+  },
+  {
+    "bbox": [
+      775,
+      425,
+      796,
+      444
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      862,
+      348,
+      883,
+      367
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      775,
+      348,
+      796,
+      367
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      678,
+      1101,
+      700,
+      1119
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      861,
+      1081,
+      883,
+      1099
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      678,
+      1081,
+      700,
+      1099
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      861,
+      1062,
+      883,
+      1080
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      678,
+      1062,
+      700,
+      1080
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      861,
+      1043,
+      883,
+      1061
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      678,
+      1043,
+      700,
+      1061
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      861,
+      503,
+      883,
+      521
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      678,
+      503,
+      700,
+      521
+    ],
+    "is_checked": true
+  },
+  {
+    "bbox": [
+      524,
+      503,
+      546,
+      521
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      678,
+      464,
+      700,
+      482
+    ],
+    "is_checked": true
+  },
+  {
+    "bbox": [
+      861,
+      445,
+      883,
+      463
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      678,
+      445,
+      700,
+      463
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      678,
+      426,
+      700,
+      444
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      861,
+      406,
+      883,
+      424
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      678,
+      406,
+      700,
+      424
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      678,
+      368,
+      700,
+      386
+    ],
+    "is_checked": true
+  },
+  {
+    "bbox": [
+      861,
+      329,
+      883,
+      347
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      678,
+      329,
+      700,
+      347
+    ],
+    "is_checked": true
+  },
+  {
+    "bbox": [
+      861,
+      310,
+      883,
+      328
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      678,
+      310,
+      700,
+      328
+    ],
+    "is_checked": true
+  },
+  {
+    "bbox": [
+      438,
+      1120,
+      459,
+      1138
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      370,
+      1120,
+      391,
+      1138
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      775,
+      1081,
+      796,
+      1099
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      775,
+      1062,
+      796,
+      1080
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      775,
+      1043,
+      796,
+      1061
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      428,
+      638,
+      449,
+      656
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      370,
+      638,
+      391,
+      656
+    ],
+    "is_checked": true
+  },
+  {
+    "bbox": [
+      775,
+      503,
+      796,
+      521
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      443,
+      503,
+      464,
+      521
+    ],
+    "is_checked": true
+  },
+  {
+    "bbox": [
+      862,
+      464,
+      883,
+      482
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      775,
+      464,
+      796,
+      482
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      775,
+      445,
+      796,
+      463
+    ],
+    "is_checked": true
+  },
+  {
+    "bbox": [
+      775,
+      406,
+      796,
+      424
+    ],
+    "is_checked": true
+  },
+  {
+    "bbox": [
+      862,
+      368,
+      883,
+      386
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      775,
+      368,
+      796,
+      386
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      775,
+      329,
+      796,
+      347
+    ],
+    "is_checked": false
+  },
+  {
+    "bbox": [
+      775,
+      310,
+      796,
+      328
+    ],
+    "is_checked": false
+  }
+]
