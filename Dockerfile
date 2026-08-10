@@ -12,6 +12,8 @@ COPY config.py main.py ./
 COPY schemas/ schemas/
 COPY services/ services/
 
+ENV ALLOW_DEBUG=false
+
 EXPOSE 8000
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \

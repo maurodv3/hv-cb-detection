@@ -1,7 +1,21 @@
+import os
+
 MAX_UPLOAD_BYTES = 25 * 1024 * 1024
 MIN_IMAGE_DIMENSION = 200
 MAX_PROCESSING_DIMENSION = 4096
 DEBUG_OUTPUT_DIR = "debug_output"
+
+
+def _env_flag(name: str, default: bool = False) -> bool:
+    value = os.getenv(name)
+    if value is None:
+        return default
+    return value.strip().lower() in ("1", "true", "yes", "on")
+
+
+def is_debug_allowed() -> bool:
+    """Debug image dumps are local-only (ALLOW_DEBUG=true). Off in Docker/deployed."""
+    return _env_flag("ALLOW_DEBUG", default=False)
 
 DESKEW_MIN_ANGLE_DEG = 0.5
 PERSPECTIVE_MIN_AREA_RATIO = 0.3
