@@ -1,0 +1,3 @@
+project_id  = "YOUR_PROJECT_ID"
+region      = "us-central1"
+github_repo = "maurodv3/hv-cb-detection"

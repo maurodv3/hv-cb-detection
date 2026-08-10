@@ -50,3 +50,5 @@ source .venv/bin/activate
 ruff check --fix .
 ruff format .
 ```
+
+Deploy and infrastructure docs: [docs/deploy.md](docs/deploy.md).

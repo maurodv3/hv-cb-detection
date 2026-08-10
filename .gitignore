@@ -8,3 +8,12 @@ venv/
 .idea/
 .vscode/
 debug_output/
+
+# OpenTofu / Terraform
+infra/.terraform/
+infra/*.tfstate
+infra/*.tfstate.*
+infra/terraform.tfvars
+infra/crash.log
+infra/override.tf
+infra/override.tf.json
