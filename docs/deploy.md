@@ -53,7 +53,7 @@ In the GitHub repo → Settings → Secrets and variables → Actions, add:
 
 ## 5. Deploy
 
-Push to `main` / `master`, or run the **Deploy** workflow manually (`workflow_dispatch`). The workflow builds the Dockerfile, pushes to Artifact Registry (`…/hv-cb-detection/hv:$SHA` and `:latest`), and deploys Cloud Run on port **8000** with `/status` probes.
+Push to `main` / `master` (Deploy runs only after the **CI** workflow succeeds), or run the **Deploy** workflow manually (`workflow_dispatch`). The workflow builds the Dockerfile, pushes to Artifact Registry (`…/hv-cb-detection/hv:$SHA` and `:latest`), and deploys Cloud Run on port **8000** with `/status` probes.
 
 ## 6. Smoke test
 
