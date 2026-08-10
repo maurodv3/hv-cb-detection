@@ -9,9 +9,9 @@ from services.validation import load_and_maybe_downscale, validate_upload
 app = FastAPI()
 
 
-@app.get("/")
-def hello():
-    return {"message": "Hello, World!"}
+@app.get("/status")
+def status():
+    return {"status": "ok"}
 
 
 @app.post("/detect", response_model=DetectResponse)
