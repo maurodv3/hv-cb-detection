@@ -25,6 +25,7 @@ from schemas.checkbox import Box
 
 
 def detect_checkboxes(processed: np.ndarray, scale_to_original: float) -> list[Box]:
+    """Detect checkboxes and whether each is checked; coords scaled to the original image."""
     height, width = processed.shape[:2]
     min_side = max(CHECKBOX_MIN_SIDE_PX, int(round(width * CHECKBOX_MIN_SIDE_RATIO)))
     max_side = max(min_side + 2, int(round(width * CHECKBOX_MAX_SIDE_RATIO)))
@@ -170,14 +171,7 @@ def detect_checkboxes(processed: np.ndarray, scale_to_original: float) -> list[B
 
 
 def _boost_midtones(gray: np.ndarray) -> np.ndarray:
-    """Faint-structure channel: gamma-darken light-gray print.
-
-    Faint printed frames and watermark-bleached marks sit around 150-215 gray,
-    just above the darkness cutoffs. Gamma keeps white background and solid ink
-    unchanged while pulling those midtones below the thresholds. Never use it
-    for fill/checked classification directly: gray-shaded table cells saturate
-    to full dark in this channel.
-    """
+    """Gamma-darken light-gray print so faint frames/marks pass darkness thresholds."""
     lut = (255.0 * (np.arange(256) / 255.0) ** FAINT_BOOST_GAMMA).astype(np.uint8)
     return cv2.LUT(gray, lut)
 
@@ -185,12 +179,7 @@ def _boost_midtones(gray: np.ndarray) -> np.ndarray:
 def _is_faint_checked(
     gray: np.ndarray, boosted: np.ndarray, x1: int, y1: int, x2: int, y2: int
 ) -> bool:
-    """Watermark-bleached X marks keep dark corners but lose mid strokes.
-
-    Their plain fill falls below the checked threshold; in the boosted channel
-    the fill recovers into a mark-like band and the X pattern is distinct.
-    The upper fill bound rejects gray-shaded table cells (boosted fill ~1.0).
-    """
+    """True for watermark-bleached X marks recovered via boosted fill + X pattern."""
     fill_boosted = _inner_fill_ratio(boosted, x1, y1, x2, y2)
     if not (CHECKED_FILL_THRESHOLD < fill_boosted <= 0.60):
         return False
@@ -203,12 +192,14 @@ def _is_faint_checked(
 
 
 def _dark_fraction(values: np.ndarray, threshold: int) -> float:
+    """Fraction of pixels darker than threshold (fast path for tiny slices)."""
     # count_nonzero avoids np.mean's per-call overhead; these tiny slices are
     # evaluated hundreds of thousands of times per page.
     return np.count_nonzero(values < threshold) / values.size
 
 
 def _border_dark_ratio(gray: np.ndarray, x: int, y: int, width: int, height: int) -> float:
+    """Dark-pixel fraction along the box perimeter (all four edges)."""
     peri_vals = np.concatenate(
         [
             gray[y, x : x + width],
@@ -223,6 +214,7 @@ def _border_dark_ratio(gray: np.ndarray, x: int, y: int, width: int, height: int
 def _side_dark_ratios(
     gray: np.ndarray, x: int, y: int, width: int, height: int
 ) -> list[float]:
+    """Per-side dark ratios: top, bottom, left, right."""
     return [
         _dark_fraction(gray[y, x : x + width], 150),
         _dark_fraction(gray[y + height - 1, x : x + width], 150),
@@ -236,6 +228,7 @@ def _cluster_by_dominant_size(
     min_side: int,
     max_side: int,
 ) -> tuple[list[tuple[int, int, int, int]], float | None, float | None]:
+    """Keep candidates near the dominant checkbox width/height; return that size."""
     if not candidates:
         return [], None, None
 
@@ -266,13 +259,7 @@ def _recover_from_line_frames(
     median_height: float,
     left_margin: int = 0,
 ) -> list[tuple[int, int, int, int]]:
-    """Find checkbox frames from horizontal/vertical strokes.
-
-    Checked boxes with an X touching the border often fail contour detection;
-    isolating H/V line structure recovers those frames. Slightly taller raw
-    contours are snapped to the median height (keep top) so X-inflated boxes
-    still match, while text FPs like "Att." lose a side and get rejected.
-    """
+    """Recover frames broken by X marks via horizontal/vertical line morphology."""
     width = int(round(median_width))
     height = int(round(median_height))
     h_len = max(width - 2, 8)
@@ -349,6 +336,7 @@ def _recover_from_line_frames(
 def _best_frame(
     gray: np.ndarray, x: int, y: int, width: int, height: int, radius: int = 3
 ) -> tuple[float, list[float], int, int] | None:
+    """Slide a small window to find the offset with the strongest four-sided frame."""
     best: tuple[float, list[float], int, int] | None = None
     for dy in range(-radius, radius + 1):
         for dx in range(-radius, radius + 1):
@@ -365,6 +353,7 @@ def _best_frame(
 def _frame_accepts(
     mean_sides: float, sides: list[float], *, mode: str = "strict"
 ) -> bool:
+    """Whether side darkness scores look like a real checkbox frame for the given mode."""
     if mode == "loose":
         return (
             mean_sides >= 0.50
@@ -403,6 +392,7 @@ def _is_baseline_only_ghost(sides: list[float]) -> bool:
 def _estimate_pitches(
     boxes: list[tuple[int, int, int, int]],
 ) -> tuple[list[int], list[int]]:
+    """Estimate common horizontal and vertical spacings between neighboring boxes."""
     dxs: list[int] = []
     dys: list[int] = []
     for i, (ax1, ay1, _, _) in enumerate(boxes):
@@ -415,6 +405,7 @@ def _estimate_pitches(
                 dys.append(dy)
 
     def _modes(values: list[int], bin_size: int, limit: int = 4) -> list[int]:
+        """Most frequent binned pitches (min count 2)."""
         if not values:
             return []
         hist: dict[int, int] = {}
@@ -441,11 +432,7 @@ def _complete_grid_gaps(
     median_height: int,
     left_margin: int = 0,
 ) -> list[tuple[int, int, int, int]]:
-    """Fill missing checkboxes using regular row/column spacing.
-
-    Contour and line recovery miss heavily marked or watermarked boxes; those
-    usually sit on the same pitch as neighbors that were already found.
-    """
+    """Fill missing checkboxes by probing regular row/column pitches."""
     if len(boxes) < 2:
         return []
 
@@ -454,6 +441,7 @@ def _complete_grid_gaps(
     pitches_x, pitches_y = _estimate_pitches(existing)
 
     def _exists(candidate: tuple[int, int, int, int]) -> bool:
+        """True if candidate overlaps an existing or newly added box."""
         return any(_iou(candidate, box) >= 0.3 for box in existing) or any(
             _iou(candidate, box) >= 0.3 for box in added
         )
@@ -466,6 +454,7 @@ def _complete_grid_gaps(
         height: int | None = None,
         mode: str = "strict",
     ) -> bool:
+        """Snap to best frame at (x, y) and append if it passes acceptance gates."""
         box_w = width if width is not None else median_width
         box_h = height if height is not None else median_height
         best = _best_frame(gray, x, y, box_w, box_h, radius=3)
@@ -623,6 +612,7 @@ def _complete_grid_gaps(
     all_boxes = existing + added
 
     def _has_row_neighbor(box: tuple[int, int, int, int]) -> bool:
+        """True if another box sits on the same row at a plausible horizontal pitch."""
         return any(
             other is not box
             and abs(other[1] - box[1]) <= 4
@@ -662,10 +652,7 @@ def _complete_grid_gaps(
 
 
 def _x_pattern_score(gray: np.ndarray, x: int, y: int, width: int, height: int) -> float:
-    """X marks are dark on the diagonals/center and light at edge midpoints.
-
-    Text, icons and solid banner squares are roughly uniform, scoring ~0.
-    """
+    """Score how X-like the interior is (diagonals/center dark, edge midpoints light)."""
     inset = 2
     roi = (gray[y + inset : y + height - inset, x + inset : x + width - inset] < 160).astype(float)
     if roi.size == 0:
@@ -675,6 +662,7 @@ def _x_pattern_score(gray: np.ndarray, x: int, y: int, width: int, height: int) 
     s = max(2, cols // 3)
 
     def cell(r1: int, r2: int, c1: int, c2: int) -> float:
+        """Mean darkness in a sub-rectangle of the ROI."""
         block = roi[r1:r2, c1:c2]
         return float(np.mean(block)) if block.size else 0.0
 
@@ -720,15 +708,7 @@ def _recover_partial_frames(
     *,
     left_margin: int,
 ) -> list[tuple[int, int, int, int]]:
-    """Recover boxes whose printed frame is partially erased or faintly printed.
-
-    Thick X strokes, watermarks and scan noise can wipe out one or two sides,
-    so neither contours nor line morphology see a square. Candidates come from
-    hollow-square template matching; acceptance needs strong residual evidence
-    (X-pattern fill, near-complete frames, a full frame in the faint-boosted
-    channel) or corroboration from an already detected neighbor on the same
-    row/column.
-    """
+    """Recover partially erased or faintly printed frames via hollow-square template match."""
     if len(existing) < 2:
         return []
 
@@ -763,6 +743,7 @@ def _recover_partial_frames(
     def has_partner(
         xx: int, yy: int, pool: list[tuple[int, int, int, int]]
     ) -> tuple[bool, bool]:
+        """Whether a row and/or column neighbor exists in the pool."""
         row = col = False
         for bx, by, _, _ in pool:
             if abs(by - yy) <= 4 and 35 <= abs(bx - xx) <= 80:
@@ -777,6 +758,7 @@ def _recover_partial_frames(
     faint_rejected: set[tuple[int, int]] = set()
 
     def try_faint_frame(x: int, y: int) -> bool:
+        """Accept a light-gray frame visible only in the boosted channel, near a partner."""
         # Frames printed in light gray are invisible at the standard darkness
         # cutoff but form a complete square in the boosted channel.
         # Static-gate rejections cannot flip in later partner rounds.
@@ -846,6 +828,7 @@ def _recover_partial_frames(
         return True
 
     def evaluate(x: int, y: int, *, allow_partner: bool) -> bool:
+        """Validate a template hit as a checkbox; optionally require a neighbor."""
         # Cheap pre-gate before the sliding frame search.
         quick_fill = _inner_fill_ratio(gray, x, y, x + median_width, y + median_height)
         if quick_fill > 0.92:
@@ -998,6 +981,7 @@ def _recover_partial_frames(
             deferred.append((x, y))
 
     def near_partner(x: int, y: int) -> bool:
+        """True if a row or column neighbor already exists among known boxes."""
         row, col = has_partner(x, y, existing + added)
         return row or col
 
@@ -1032,6 +1016,7 @@ def _touches_dark_banner(gray: np.ndarray, x: int, y: int, height: int) -> bool:
 
 
 def _inner_fill_ratio(processed: np.ndarray, x1: int, y1: int, x2: int, y2: int) -> float:
+    """Dark-pixel fraction inside the box after insetting past the frame."""
     width = x2 - x1
     height = y2 - y1
     inset_x = max(2, int(width * CHECKBOX_INNER_INSET_RATIO))
@@ -1049,10 +1034,12 @@ def _inner_fill_ratio(processed: np.ndarray, x1: int, y1: int, x2: int, y2: int)
 
 
 def _is_checked(processed: np.ndarray, x1: int, y1: int, x2: int, y2: int) -> bool:
+    """True when inner dark fill exceeds the checked threshold."""
     return _inner_fill_ratio(processed, x1, y1, x2, y2) > CHECKED_FILL_THRESHOLD
 
 
 def _iou(box_a: tuple[int, int, int, int], box_b: tuple[int, int, int, int]) -> float:
+    """Intersection-over-union for axis-aligned boxes (x1, y1, x2, y2)."""
     ax1, ay1, ax2, ay2 = box_a
     bx1, by1, bx2, by2 = box_b
 
@@ -1076,6 +1063,7 @@ def _iou(box_a: tuple[int, int, int, int], box_b: tuple[int, int, int, int]) -> 
 def _non_max_suppression(
     boxes: list[tuple[int, int, int, int]],
 ) -> list[tuple[int, int, int, int]]:
+    """Drop overlapping boxes, keeping larger ones first."""
     if not boxes:
         return []
 

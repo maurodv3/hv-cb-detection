@@ -17,6 +17,7 @@ class PreprocessMetadata:
 
 
 def preprocess(image: np.ndarray) -> tuple[np.ndarray, PreprocessMetadata]:
+    """Run the full preprocessing pipeline: gray, denoise, flatten, deskew, perspective."""
     gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
     denoised = cv2.fastNlMeansDenoising(gray, h=10)
     flattened = _flatten_background(denoised)
@@ -31,12 +32,7 @@ def preprocess(image: np.ndarray) -> tuple[np.ndarray, PreprocessMetadata]:
 
 
 def _flatten_background(gray: np.ndarray) -> np.ndarray:
-    """Divide out slow background variation (uneven lighting, shading tints).
-
-    Closing with a kernel larger than any stroke removes ink and keeps only the
-    background estimate; dividing by it normalizes the page to white. Clean
-    white scans pass through unchanged.
-    """
+    """Normalize uneven lighting by dividing out a morphological background estimate."""
     background = cv2.morphologyEx(
         gray,
         cv2.MORPH_CLOSE,
@@ -46,6 +42,7 @@ def _flatten_background(gray: np.ndarray) -> np.ndarray:
 
 
 def _deskew(gray: np.ndarray) -> tuple[np.ndarray, float]:
+    """Estimate page tilt from Hough lines and rotate to make text horizontal."""
     edges = cv2.Canny(gray, 50, 150, apertureSize=3)
     lines = cv2.HoughLinesP(
         edges,
@@ -88,6 +85,7 @@ def _deskew(gray: np.ndarray) -> tuple[np.ndarray, float]:
 
 
 def _order_points(points: np.ndarray) -> np.ndarray:
+    """Order four corner points as top-left, top-right, bottom-right, bottom-left."""
     rect = np.zeros((4, 2), dtype=np.float32)
     sums = points.sum(axis=1)
     diffs = np.diff(points, axis=1).reshape(-1)
@@ -100,6 +98,7 @@ def _order_points(points: np.ndarray) -> np.ndarray:
 
 
 def _correct_perspective(gray: np.ndarray) -> tuple[np.ndarray, bool]:
+    """Warp a skewed page quad to a rectangle when corners deviate enough."""
     blurred = cv2.GaussianBlur(gray, (5, 5), 0)
     _, binary = cv2.threshold(blurred, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
 
