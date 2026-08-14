@@ -16,7 +16,7 @@ Checkbox detection API for form images. Upload an image to `/detect` and get bac
 The API listens on [http://localhost:8000](http://localhost:8000).
 
 - Health check: `GET /status`
-- Detect: `POST /detect` with a multipart `file` field
+- Detect: `POST /detect` with a multipart `file` field (PNG or JPEG)
 
 Example:
 
