@@ -8,10 +8,23 @@ This service uses a classical OpenCV pipeline (preprocess, contour geometry, fil
 
 Approach, tradeoffs, known limitations, and alternatives: [docs/checkbox-detection-approach.md](docs/checkbox-detection-approach.md).
 
+## Demo
+
+Live service: [https://hv-cb-detection-299528812964.us-central1.run.app](https://hv-cb-detection-299528812964.us-central1.run.app)
+
+The deployed instance is serverless, so a small cold-start delay may apply on the first request.
+
+```bash
+curl -X POST "https://hv-cb-detection-299528812964.us-central1.run.app/detect" \
+  -F "file=@img.png"
+```
+
 ## Requirements
 
 - Python 3.12+
 - Docker (optional, for containerized runs)
+
+
 
 ## Run locally
 
@@ -56,6 +69,8 @@ source .venv/bin/activate
 ruff check --fix .
 ruff format .
 ```
+
+
 
 ## GitHub Actions
 
