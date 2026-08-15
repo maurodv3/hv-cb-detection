@@ -47,7 +47,7 @@ The container serves the same API on port 8000.
 ./scripts/run_tests.sh
 ```
 
-This installs deps, runs `ruff check` / `ruff format --check`, then `pytest`.
+This installs deps, runs `ruff check` / `ruff format --check`, then `pytest`. GitHub Actions **CI** runs the same checks on every pull request and on pushes to `main` / `master`.
 
 To auto-fix lint and formatting:
 
@@ -57,9 +57,14 @@ ruff check --fix .
 ruff format .
 ```
 
+## GitHub Actions
+
+**CI** (lint, format, tests) runs on pull requests and on `main` / `master`. **Deploy** builds the image and updates Cloud Run only after CI succeeds on those branches, or when you run the workflow manually.
+
+Workflows, secrets, and WIF: [docs/github-actions.md](docs/github-actions.md).
+
 ## Deploy
 
 Infrastructure is Google Cloud Run, managed with OpenTofu under `infra/`. Images are built and pushed by GitHub Actions (Workload Identity Federation). The service scales to zero and is publicly invokable.
 
-Full setup (GCP project, state bucket, `tofu apply`, GitHub secrets, smoke test, free-tier notes): [docs/deploy.md](docs/deploy.md).
-
+Full setup (GCP project, state bucket, `tofu apply`, GitHub secrets, smoke test): [docs/deploy.md](docs/deploy.md).

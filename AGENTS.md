@@ -2,7 +2,7 @@
 
 Checkbox detection API (FastAPI + OpenCV). `POST /detect` returns bounding boxes, checked/unchecked state, and a heuristic confidence. This is a **classical, deterministic pipeline**, not a trained model. Do not introduce ML, vendor document APIs, or VLMs unless the user explicitly asks.
 
-Approach, tradeoffs, and when to revisit: [docs/checkbox-detection-approach.md](docs/checkbox-detection-approach.md). Deploy: [docs/deploy.md](docs/deploy.md).
+Approach, tradeoffs, and when to revisit: [docs/checkbox-detection-approach.md](docs/checkbox-detection-approach.md). Deploy: [docs/deploy.md](docs/deploy.md). GitHub Actions: [docs/github-actions.md](docs/github-actions.md).
 
 ## Commands
 

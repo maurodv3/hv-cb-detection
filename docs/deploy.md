@@ -43,6 +43,8 @@ The first apply creates APIs, Artifact Registry, runtime/deploy service accounts
 
 ## 4. GitHub Actions secrets
 
+How CI and Deploy workflows run, including WIF and the CI gate: [github-actions.md](github-actions.md).
+
 In the GitHub repo → Settings → Secrets and variables → Actions, add:
 
 | Secret | Value |
