@@ -29,6 +29,7 @@ from services.checkbox_detection.recovery import (
 )
 from services.checkbox_detection.scoring import (
     boost_midtones,
+    detection_confidence,
     is_checked,
     is_faint_checked,
 )
@@ -177,11 +178,14 @@ def detect_checkboxes(processed: np.ndarray, scale_to_original: float) -> list[B
         checked = is_checked(processed, x1, y1, x2, y2) or is_faint_checked(
             processed, boosted, x1, y1, x2, y2
         )
+        confidence = round(detection_confidence(processed, x1, y1, x2, y2), 3)
         if scale_to_original != 1.0:
             x1 = int(round(x1 * scale_to_original))
             y1 = int(round(y1 * scale_to_original))
             x2 = int(round(x2 * scale_to_original))
             y2 = int(round(y2 * scale_to_original))
-        boxes.append(Box(bbox=(x1, y1, x2, y2), is_checked=checked))
+        boxes.append(
+            Box(bbox=(x1, y1, x2, y2), is_checked=checked, confidence=confidence)
+        )
 
     return boxes

@@ -104,3 +104,5 @@ def test_detect_checkboxes_scales_coordinates(white_gray):
     for a, b in zip(boxes_1, boxes_2, strict=True):
         assert b.bbox == tuple(int(round(v * 2.0)) for v in a.bbox)
         assert b.is_checked == a.is_checked
+        assert b.confidence == a.confidence
+        assert 0.0 <= a.confidence <= 1.0

@@ -7,7 +7,11 @@ from config import (
     CHECKED_PIXEL_THRESHOLD,
     FAINT_BOOST_GAMMA,
 )
-from services.checkbox_detection.geometry import dark_fraction, side_dark_ratios
+from services.checkbox_detection.geometry import (
+    border_dark_ratio,
+    dark_fraction,
+    side_dark_ratios,
+)
 
 
 def boost_midtones(gray: np.ndarray) -> np.ndarray:
@@ -91,6 +95,19 @@ def is_faint_checked(
         x_pattern_score(boosted, x1, y1, width, height) >= 0.15
         and x_pattern_score(gray, x1, y1, width, height) >= 0.10
     )
+
+
+def detection_confidence(gray: np.ndarray, x1: int, y1: int, x2: int, y2: int) -> float:
+    """Heuristic 0–1 score from frame completeness (not a calibrated probability)."""
+    width = x2 - x1
+    height = y2 - y1
+    if width <= 0 or height <= 0:
+        return 0.0
+    border = border_dark_ratio(gray, x1, y1, width, height)
+    sides = side_dark_ratios(gray, x1, y1, width, height)
+    mean_sides = float(np.mean(sides))
+    strong = sum(side >= 0.4 for side in sides) / 4.0
+    return float(np.clip(0.4 * mean_sides + 0.35 * border + 0.25 * strong, 0.0, 1.0))
 
 
 def best_frame(
