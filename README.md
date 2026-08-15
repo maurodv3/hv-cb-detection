@@ -2,6 +2,12 @@
 
 Checkbox detection API for form images. Upload an image to `/detect` and get back bounding boxes with checked/unchecked state.
 
+## Approach
+
+This service uses a classical OpenCV pipeline (preprocess, contour geometry, fill/X-pattern scoring) rather than a trained model or vendor API. The choice was driven by a small labeled sample set: the algorithm is deterministic, owned by us, and quick to adjust.
+
+Approach, tradeoffs, known limitations, and alternatives: [docs/checkbox-detection-approach.md](docs/checkbox-detection-approach.md).
+
 ## Requirements
 
 - Python 3.12+
@@ -51,4 +57,9 @@ ruff check --fix .
 ruff format .
 ```
 
-Deploy and infrastructure docs: [docs/deploy.md](docs/deploy.md).
+## Deploy
+
+Infrastructure is Google Cloud Run, managed with OpenTofu under `infra/`. Images are built and pushed by GitHub Actions (Workload Identity Federation). The service scales to zero and is publicly invokable.
+
+Full setup (GCP project, state bucket, `tofu apply`, GitHub secrets, smoke test, free-tier notes): [docs/deploy.md](docs/deploy.md).
+
